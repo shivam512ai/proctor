@@ -70,6 +70,24 @@ proctor/
 
 ---
 
+## 🛠️ Installation & Setup
+
+### 1. Python Environment (Backend)
+Clone the repository and install the Python dependencies:
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 2. Node.js Environment (Frontend)
+Install the frontend npm packages:
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+---
+
 ## 🚀 Running the Application
 
 ### Option A: Launch Everything with One Command
