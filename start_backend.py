@@ -9,6 +9,7 @@ CACHE_DIR = os.path.join(WORKSPACE_DIR, ".cache")
 os.environ["KERAS_HOME"] = os.path.join(CACHE_DIR, "keras")
 os.environ["DEEPFACE_HOME"] = os.path.join(CACHE_DIR, "deepface")
 os.environ["MPLCONFIGDIR"] = os.path.join(CACHE_DIR, "mpl")
+os.environ["YOLO_CONFIG_DIR"] = os.path.join(CACHE_DIR, "yolo")
 os.environ["PYTHONIOENCODING"] = "utf-8"
 os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 

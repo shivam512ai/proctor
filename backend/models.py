@@ -45,6 +45,7 @@ class FrameAnalysisResult(BaseModel):
     timestamp: float
     face_detected: bool
     num_faces: int
+    person_count: int = 1
     head_pose: HeadPose
     gaze_direction: str
     mouth_open: bool
@@ -54,6 +55,7 @@ class FrameAnalysisResult(BaseModel):
     deepface_match: Optional[bool] = None
     deepface_distance: Optional[float] = None
     landmarks_preview: Optional[List[List[float]]] = None
+    face_boxes: Optional[List[List[float]]] = None
 
 class CandidateRegistration(BaseModel):
     session_id: str

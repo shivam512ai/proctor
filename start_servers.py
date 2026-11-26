@@ -8,12 +8,13 @@ WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(WORKSPACE_DIR, "frontend")
 
 def main():
-    print("=" * 65)
-    print("🚀  LAUNCHING ANTI-CHEAT WEB APPLICATION (FASTAPI + REACT)")
-    print("=" * 65)
+    # print("=" * 65)
+    print("LAUNCHING ANTI-CHEAT WEB APPLICATION (FASTAPI + REACT)")
+    # print("=" * 65)
     print("• Backend:  http://localhost:8000 (API & WebSockets)")
     print("• Frontend: http://localhost:5173 (React Vite App)")
-    print("=" * 65)
+    # print("=" * 65)
+    print('\n')
 
     # 1. Start Backend
     backend_proc = subprocess.Popen(

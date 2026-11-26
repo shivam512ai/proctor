@@ -183,7 +183,30 @@ export default function ProctorHUD({
       });
     }
 
-    // 2. Draw key facial landmarks from MediaPipe
+    // 2. Draw validated face bounding boxes from MediaPipe
+    if (data.face_boxes && data.face_boxes.length > 0) {
+      data.face_boxes.forEach((box, idx) => {
+        const [x1, y1, x2, y2] = box;
+        const bx = x1 * width;
+        const by = y1 * height;
+        const bw = (x2 - x1) * width;
+        const bh = (y2 - y1) * height;
+
+        const isPrimary = (idx === 0);
+        ctx.strokeStyle = isPrimary ? '#10b981' : '#ef4444'; // Green for candidate, red for secondary
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // Tag
+        ctx.fillStyle = isPrimary ? 'rgba(16, 185, 129, 0.85)' : 'rgba(239, 68, 68, 0.9)';
+        ctx.fillRect(bx, by - 20, Math.min(bw, 140), 20);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillText(isPrimary ? '✓ CANDIDATE' : '🚨 SECONDARY FACE', bx + 6, by - 6);
+      });
+    }
+
+    // 3. Draw key facial landmarks from MediaPipe
     if (data.landmarks_preview && data.landmarks_preview.length > 0) {
       ctx.fillStyle = '#6366f1'; // Indigo
       data.landmarks_preview.forEach(([lx, ly]) => {
@@ -193,7 +216,7 @@ export default function ProctorHUD({
       });
     }
 
-    // 3. Head pose orientation HUD indicator
+    // 4. Head pose orientation HUD indicator
     if (data.head_pose) {
       const { yaw, pitch, direction } = data.head_pose;
       const isLookingAway = direction !== "Forward";
@@ -309,23 +332,31 @@ export default function ProctorHUD({
 
       {/* Multi-Sensor AI Diagnostics Grid */}
       <div className="grid grid-cols-2 gap-2 text-xs">
-        {/* Sensor 1: Person Count (YOLO) */}
+        {/* Sensor 1: Person & Face Count */}
         <div className={`p-2.5 rounded-xl border flex flex-col gap-1 ${
           telemetry.num_faces === 1 
             ? 'bg-slate-950/60 border-slate-800/80 text-slate-300' 
+            : telemetry.num_faces === 0
+            ? 'bg-amber-500/10 border-amber-500/40 text-amber-300'
             : 'bg-red-500/10 border-red-500/40 text-red-300'
         }`}>
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span className="flex items-center gap-1 font-medium">
               <Users className="w-3.5 h-3.5 text-indigo-400" />
-              Occupancy (YOLO)
+              Face Lock
             </span>
-            <span className={`font-bold ${telemetry.num_faces === 1 ? 'text-emerald-400' : 'text-red-400'}`}>
-              {telemetry.num_faces} Person
+            <span className={`font-bold ${
+              telemetry.num_faces === 1 
+                ? 'text-emerald-400' 
+                : telemetry.num_faces === 0 
+                ? 'text-amber-400' 
+                : 'text-red-400'
+            }`}>
+              {telemetry.num_faces === 1 ? '1 Face (OK)' : telemetry.num_faces === 0 ? '0 Faces (Absent)' : `${telemetry.num_faces} Faces (ALERT)`}
             </span>
           </div>
           <span className="text-[10px] text-slate-400">
-            {telemetry.num_faces === 1 ? 'Single test-taker locked' : telemetry.num_faces === 0 ? 'No person in frame!' : 'Multiple persons detected!'}
+            {telemetry.num_faces === 1 ? 'Single test-taker verified' : telemetry.num_faces === 0 ? 'No face visible in camera' : 'Multiple persons detected!'}
           </span>
         </div>
 
